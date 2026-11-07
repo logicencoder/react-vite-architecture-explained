@@ -2,7 +2,7 @@
 
 You ran one command, a dozen files appeared out of nowhere, and now you're staring at them wondering what any of it actually does. This README walks through every single file and folder — what it is, why it exists, and how they all talk to each other. No assumed knowledge. No skipping the obvious stuff.
 
-[![React + Vite Architecture diagram](React-Vite-—-Architecture-03-20-2026_19_39.png)](https://logicencoder.github.io/react-vite-architecture-for-dummies)
+[![React + Vite Architecture diagram](react-vite-architecture-diagram.png)](https://logicencoder.github.io/react-vite-architecture-for-dummies)
 
 👆 **Click the image to open the full interactive architecture map**
 
@@ -301,7 +301,7 @@ package.json → npm install → node_modules → vite.config.ts → src/ → in
 |------|-----------|
 | `index.html` | Interactive architecture map — open in browser |
 | `README.md` | This file |
-| `React-Vite-—-Architecture-03-20-2026_19_39.png` | Preview screenshot |
+| `react-vite-architecture-diagram.png` | Preview screenshot |
 
 🌐 **Live version:** [logicencoder.github.io/react-vite-architecture-for-dummies](https://logicencoder.github.io/react-vite-architecture-for-dummies)
 
