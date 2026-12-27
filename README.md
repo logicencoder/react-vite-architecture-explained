@@ -12,12 +12,14 @@ All of it is also on one interactive page: download [index.html](index.html) and
 
 ## The whole project in one picture
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/0-whole-project-dark.png">
   <img src="pictures/0-whole-project-light.png" width="100%" align="top" alt="The whole React and Vite project in one picture: the map, every file and folder, how a blank page becomes a running app, how often you change what, the words you need, common mistakes and what to remember">
 </picture>
+</p>
 
-Read the upper half from left to right. You write files. Vite takes them, translates them and adds the libraries they use. What comes out depends on what you asked for: a page running on your own computer while you work, or a folder with the finished website when you want to publish it.
+Read the map at the top from left to right. You write files. Vite takes them, translates them and adds the libraries they use. What comes out depends on what you asked for: a page running on your own computer while you work, or a folder with the finished website when you want to publish it.
 
 Next to these three parts there is a fourth one, a few files with rules that say how the tools should behave.
 
@@ -49,19 +51,23 @@ Here's the problem it solves: browsers don't understand TypeScript or JSX (the H
 
 ## Part 1: what you write
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/1-you-write-dark.png">
   <img src="pictures/1-you-write-light.png" width="398" align="top" alt="The files you write: index.html, main.tsx, App.tsx and components, styles, and the public folder">
 </picture>
+</p>
 
 This is the part that is yours. Out of the five boxes you will spend almost all your time in the third one. The first two are set up once and then left alone.
 
 ### `index.html`
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/file-index-html-dark.png">
   <img src="pictures/file-index-html-light.png" width="465" align="top" alt="index.html you edit it: rarely The only HTML page of the project. The tab title, the language, the icon and the description for search engines are set here. &lt;div id=&quot;root&quot;&gt;&lt;/div&gt; &lt;script type=&quot;module&quot; src=&quot;/src/main.tsx&quot;&gt;&lt;/script&gt; Connected Loads src/main.tsx. Takes the icon from public/. If missing There is nothing to open, and the build stops.">
 </picture>
+</p>
 
 The browser's starting point. This file is almost completely empty, and that's intentional. What matters in it are two lines: an empty div with the id `root`, and a script tag that loads `main.tsx`.
 
@@ -97,10 +103,12 @@ Every component you build, every hook you write, every stylesheet you create goe
 
 ### `src/main.tsx`
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/file-src-main-tsx-dark.png">
   <img src="pictures/file-src-main-tsx-light.png" width="465" align="top" alt="src/main.tsx you edit it: rarely Imports React, index.css and App, and draws App into root. You return to it only to add something that the whole app needs. createRoot( document.getElementById(&#x27;root&#x27;)! ).render(&lt;StrictMode&gt;&lt;App /&gt;&lt;/StrictMode&gt;) Connected Loaded by index.html. Imports App.tsx and index.css. If missing The page stays empty, and the build stops.">
 </picture>
+</p>
 
 This file has exactly one job: find that empty div and mount your React application inside it.
 
@@ -125,6 +133,7 @@ The `!` after `getElementById` is TypeScript syntax. It tells TypeScript "this e
 
 ### `src/App.tsx` and `src/components/`
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/file-src-app-tsx-dark.png">
   <img src="pictures/file-src-app-tsx-light.png" width="410" align="top" alt="src/App.tsx you edit it: daily The top component. Everything visible starts here. Its functions decide what happens after a click. function App() { const [count, setCount] = useState(0) return &lt;h1&gt;Hello World&lt;/h1&gt; } Connected Imported by main.tsx. Imports App.css, pictures and other components. If missing The build stops, because main.tsx imports a file that does not exist.">
@@ -133,6 +142,7 @@ The `!` after `getElementById` is TypeScript syntax. It tells TypeScript "this e
   <source media="(prefers-color-scheme: dark)" srcset="pictures/file-src-components-dark.png">
   <img src="pictures/file-src-components-light.png" width="410" align="top" alt="src/components/ you edit it: daily A folder you create yourself when the page grows: one file for each component, for example Header.tsx and Button.tsx. import Header from &#x27;./components/Header&#x27; &lt;Header /&gt; Connected Imported by App.tsx or by one another. If missing Nothing happens. A small page does not need it.">
 </picture>
+</p>
 
 This is what actually gets drawn into the div. `App` is your root component, the trunk of the tree. Every other component you build will either live directly inside `App.tsx`, or inside something that `App.tsx` uses.
 
@@ -161,19 +171,23 @@ When the page grows, you create the `components/` folder and put each piece into
 
 ### `src/*.css`
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/file-src-css-dark.png">
   <img src="pictures/file-src-css-light.png" width="465" align="top" alt="src/*.css you edit it: daily index.css holds the styles for the whole page, App.css those for App. The split is only for order: the rules in both apply everywhere. import &#x27;./index.css&#x27; in main.tsx import &#x27;./App.css&#x27; in App.tsx Connected Imported by main.tsx and App.tsx. If missing The build stops until the import line is removed as well.">
 </picture>
+</p>
 
 Colours, sizes and layout. `index.css` is meant for the whole page and `App.css` for `App`. That split is only for your own order. Once a CSS file is imported, its rules apply everywhere on the page.
 
 ### `public/`
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/file-public-dark.png">
   <img src="pictures/file-public-light.png" width="465" align="top" alt="public/ you edit it: sometimes Files copied without any change and under the same name: the icon, robots.txt, a logo that needs a fixed address. Pictures used inside components belong in src/assets/. &lt;img src=&quot;/logo.svg&quot; /&gt; &lt;link rel=&quot;icon&quot; href=&quot;/favicon.svg&quot; /&gt; Connected Reached by address, without an import: /favicon.svg. If missing The project builds and the page works, but these files are missing on it.">
 </picture>
+</p>
 
 Files you put here go straight to the browser untouched. Vite doesn't translate or process them at all, they just get copied to the final build as they are.
 
@@ -190,19 +204,23 @@ Use this folder for things like your favicon, a logo that needs to be at a predi
 
 ## Part 2: what the tools prepare
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/2-tools-prepare-dark.png">
   <img src="pictures/2-tools-prepare-light.png" width="398" align="top" alt="package.json lists the libraries, npm install downloads them into node_modules, and Vite uses them to translate your files">
 </picture>
+</p>
 
 From top to bottom it is one chain. `package.json` says what is needed, `npm install` downloads it into `node_modules/`, and Vite takes it from there and joins it with your files.
 
 ### `package.json`
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/file-package-json-dark.png">
   <img src="pictures/file-package-json-light.png" width="465" align="top" alt="package.json you edit it: when a library is added dependencies are the libraries the page itself uses, such as React. devDependencies are tools for the work, such as Vite and TypeScript; visitors never download them. scripts are the npm run commands. The ^ in ^19.3.1 allows newer versions below 20. &quot;dependencies&quot;: { &quot;react&quot;: &quot;^19.3.1&quot; } &quot;devDependencies&quot;: { &quot;vite&quot;: &quot;^8.4.5&quot; } &quot;scripts&quot;: { &quot;dev&quot;: &quot;vite&quot; } Connected Read by npm. Decides what is in node_modules/. npm install &lt;name&gt; adds a line to it. If missing npm has nothing to install or run.">
 </picture>
+</p>
 
 This is the list of everything your project needs. It tells npm (the package manager) two things: which libraries to install, and what commands you can run.
 
@@ -226,10 +244,12 @@ Every time you install a new library with `npm install something`, this file upd
 
 ### `node_modules/`
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/file-node_modules-dark.png">
   <img src="pictures/file-node_modules-light.png" width="465" align="top" alt="node_modules/ you edit it: never. Not in Git The downloaded packages. You ask for a few, and each brings the ones it needs: a new project has 93, about 108 MB. import { useState } from &#x27;react&#x27; found in node_modules/react/ Connected Filled from package.json. Vite takes the imported libraries from it. If missing Nothing starts until you run npm install, which brings it all back. Deleting it is a common first repair.">
 </picture>
+</p>
 
 This is where the actual code of every library you installed physically lives. When you write `import { useState } from 'react'` in your code, Vite follows that import into `node_modules/react/` and finds the real files.
 
@@ -239,10 +259,12 @@ The rules are simple: never edit anything inside it, never commit it to Git. And
 
 ### Vite
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/file-vite-dark.png">
   <img src="pictures/file-vite-light.png" width="465" align="top" alt="Vite A program, not a file Has two jobs. While you work, it translates each file when the browser asks for it. For publishing, it joins everything into a few small files. npm run dev localhost:5173 npm run build dist/ Connected Reads your files, node_modules/ and vite.config.ts. If missing The browser cannot run .tsx files on its own.">
 </picture>
+</p>
 
 The only box here that is a program and not a file. It has two jobs. While you work, it translates each file at the moment the browser asks for it. When you publish, it joins everything into a few small files. You saw at the beginning why somebody has to do it: the browser can't run `.tsx` files on its own.
 
@@ -250,19 +272,23 @@ The only box here that is a program and not a file. It has two jobs. While you w
 
 ## Part 3: the result
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/3-result-dark.png">
   <img src="pictures/3-result-light.png" width="398" align="top" alt="The result: the running page with everything React created inside root, and the dist folder with the finished website">
 </picture>
+</p>
 
 There are two results and it is good not to mix them up. The first one lives only while Vite is running. The second one stays.
 
 ### The running page
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/file-the-running-page-dark.png">
   <img src="pictures/file-the-running-page-light.png" width="701" align="top" alt="The running page In the browser HTML elements created by React inside root. They change when a value in a component changes; the page does not reload. &lt;div id=&quot;root&quot;&gt;&lt;h1&gt;Hello World&lt;/h1&gt;&lt;button&gt;Count: 0&lt;/button&gt;&lt;/div&gt; Connected Gets its files from Vite, or from a web server after publishing. If missing A blank page usually means an error in the code. It is written in the browser console (F12).">
 </picture>
+</p>
 
 Open DevTools (F12) → Elements after your app loads and you'll see this:
 
@@ -281,10 +307,12 @@ While you work, the page is at `localhost:5173`. It runs only on your computer, 
 
 ### `dist/`
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/file-dist-dark.png">
   <img src="pictures/file-dist-light.png" width="701" align="top" alt="dist/ you edit it: never. Not in Git index.html, one script, one style file and the pictures. The script and style names contain a code that changes with the content, so visitors never get an old copy. dist/index.html dist/assets/index-….js dist/assets/index-….css Connected Made by npm run build. Uploaded to a web server. If missing Run npm run build and it is back.">
 </picture>
+</p>
 
 The finished website, made by `npm run build`: `index.html`, one script, one style file and your pictures. This is the folder you upload to a server. Never edit it and never commit it, because every build makes it again.
 
@@ -292,19 +320,23 @@ The finished website, made by `npm run build`: `index.html`, one script, one sty
 
 ## Part 4: the rules around it
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/4-rules-dark.png">
   <img src="pictures/4-rules-light.png" width="860" align="top" alt="Four files with rules: vite.config.ts, tsconfig.json, package-lock.json and .gitignore">
 </picture>
+</p>
 
 None of these four files ends up on your page. They only tell the tools how to behave, and you barely touch them.
 
 ### `vite.config.ts`
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/file-vite-config-ts-dark.png">
   <img src="pictures/file-vite-config-ts-light.png" width="701" align="top" alt="vite.config.ts you edit it: sometimes Adds plugins and changes settings: server.port for another address while you work, build.outDir for another output folder. defineConfig only makes the editor suggest the right names. plugins: [react()] server: { port: 5173 } build: { outDir: &#x27;dist&#x27; } Connected Read by Vite when it starts. If missing The project still builds with the default settings. While you work, saving a component reloads the whole page.">
 </picture>
+</p>
 
 This is the control panel for Vite. The single most important line in the whole file is this:
 
@@ -318,10 +350,12 @@ You also configure things like which port the dev server runs on, and where the 
 
 ### `tsconfig.json` / `tsconfig.app.json` / `tsconfig.node.json`
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/file-tsconfig-json-dark.png">
   <img src="pictures/file-tsconfig-json-light.png" width="701" align="top" alt="tsconfig.json you edit it: rarely Points to two files, because the code runs in two places: tsconfig.app.json is for the code in the browser, tsconfig.node.json for vite.config.ts. The strict checks are on. &quot;references&quot;: [ { &quot;path&quot;: &quot;./tsconfig.app.json&quot; }, { &quot;path&quot;: &quot;./tsconfig.node.json&quot; } ] Connected Used by the editor and by npm run build. Vite alone does not check types. If missing npm run build stops at the check.">
 </picture>
+</p>
 
 These configure TypeScript, the language you're actually writing in. TypeScript is JavaScript with an extra layer on top that checks your code for mistakes before it runs. These files tell it how strict to be.
 
@@ -333,10 +367,12 @@ Leave these files alone until you know what you're doing. The defaults work fine
 
 ### `package-lock.json` (or `pnpm-lock.yaml`)
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/file-package-lock-json-dark.png">
   <img src="pictures/file-package-lock-json-light.png" width="701" align="top" alt="package-lock.json you edit it: never. Kept in Git package.json allows a range of versions; this file records the exact one that was installed, also for the packages your libraries need. Other tools name it differently: pnpm-lock.yaml, yarn.lock. &quot;node_modules/react&quot;: { &quot;version&quot;: &quot;19.3.1&quot; } Connected Written by npm install. Everybody who installs the project gets the same versions. If missing The next install may choose newer versions, and the project can behave differently on two computers.">
 </picture>
+</p>
 
 `package.json` says *"I need React 19.3.1 or newer, but not 20."* That's vague, because many versions fit. The lock file records the **exact** version that was actually installed. Not just React, but also every library that your libraries depend on.
 
@@ -346,10 +382,12 @@ You never edit this file. You just always commit it to Git alongside your code.
 
 ### `.gitignore`
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/file-gitignore-dark.png">
   <img src="pictures/file-gitignore-light.png" width="701" align="top" alt=".gitignore you edit it: sometimes A list for Git: node_modules, dist and files ending in .local are left out, because they can be made again or are secret. A plain .env is not on the list, so keep passwords and keys in .env.local. node_modules dist *.local Connected Read by Git only. If missing Downloaded packages and your secrets can end up on GitHub, where anyone can read them.">
 </picture>
+</p>
 
 A plain text file with a list of files and folders that Git should completely ignore, meaning they never get uploaded to GitHub.
 
@@ -367,10 +405,12 @@ The last entry is a security thing. If you put API keys or passwords into `.env.
 
 ## What happens when you install
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/5-install-dark.png">
   <img src="pictures/5-install-light.png" width="354" align="top" alt="npm install reads package.json, downloads the libraries into node_modules and writes their exact versions into package-lock.json">
 </picture>
+</p>
 
 You do this once at the beginning, and then again whenever the list of libraries changes or you download the project to another computer. If the lock file is already there, npm follows it, so you get the same versions as last time.
 
@@ -378,10 +418,12 @@ You do this once at the beginning, and then again whenever the list of libraries
 
 ## What happens when the page starts
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/6-start-dark.png">
   <img src="pictures/6-start-light.png" width="354" align="top" alt="index.html loads main.tsx, main.tsx draws App.tsx, and React fills the empty root element">
 </picture>
+</p>
 
 This is the part most tutorials gloss over, and it's the part that actually matters most. When a browser opens your app, it doesn't just magically get a React application. It receives a plain HTML file, and React has to put itself into that HTML.
 
@@ -394,6 +436,7 @@ A split second later the page is full. Three files, each one calls the next.
 
 Here is the same thing slower, one connection after another, with the lines of code that do it.
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/link-1-dark.png">
   <img src="pictures/link-1-light.png" width="410" align="top" alt="1. npm run dev starts Vite npm looks up the word dev in package.json and runs what it finds there. Vite reads vite.config.ts and waits for the browser. None of your files is translated yet. &quot;scripts&quot;: { &quot;dev&quot;: &quot;vite&quot; }">
@@ -402,9 +445,11 @@ Here is the same thing slower, one connection after another, with the lines of c
   <source media="(prefers-color-scheme: dark)" srcset="pictures/link-2-dark.png">
   <img src="pictures/link-2-light.png" width="410" align="top" alt="2. index.html loads main.tsx These two lines matter most in the file. The first is the empty element, the second starts the program. With JavaScript switched off, the page would stay blank. &lt;div id=&quot;root&quot;&gt;&lt;/div&gt; &lt;script type=&quot;module&quot; src=&quot;/src/main.tsx&quot;&gt;&lt;/script&gt;">
 </picture>
+</p>
 
 The first line of `index.html` that matters is the empty element, the second one starts your program. Everything before that is only Vite getting ready.
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/link-3-dark.png">
   <img src="pictures/link-3-light.png" width="410" align="top" alt="3. main.tsx puts App into root The name root must be the same in both files. From here on, React owns everything inside that element. createRoot(document.getElementById(&#x27;root&#x27;)!) .render(&lt;StrictMode&gt;&lt;App /&gt;&lt;/StrictMode&gt;)">
@@ -413,9 +458,11 @@ The first line of `index.html` that matters is the empty element, the second one
   <source media="(prefers-color-scheme: dark)" srcset="pictures/link-4-dark.png">
   <img src="pictures/link-4-light.png" width="410" align="top" alt="4. Why there is a ! after getElementById The search could find nothing, and TypeScript does not accept that silently. The ! says: this element exists. Without it, the check in npm run build stops with an error.">
 </picture>
+</p>
 
 This is the moment when plain HTML turns into a React app. The `!` looks strange, but it is only a message for TypeScript.
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/link-5-dark.png">
   <img src="pictures/link-5-light.png" width="410" align="top" alt="5. App.tsx uses React The word react in the import leads to node_modules/react. useState gives the component a value it remembers between two drawings. import { useState } from &#x27;react&#x27; const [count, setCount] = useState(0)">
@@ -424,6 +471,7 @@ This is the moment when plain HTML turns into a React app. The `!` looks strange
   <source media="(prefers-color-scheme: dark)" srcset="pictures/link-9-dark.png">
   <img src="pictures/link-9-light.png" width="410" align="top" alt="9. How to see it yourself Open the page, press F12 and choose Elements. In index.html the root element is empty; here it is full. Everything inside it was created by React.">
 </picture>
+</p>
 
 And if you don't believe it, look for yourself. Press F12, open Elements and compare what is inside `root` with what is in the file.
 
@@ -431,15 +479,18 @@ And if you don't believe it, look for yourself. Press F12, open Elements and com
 
 ## What happens when somebody clicks
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/7-click-dark.png">
   <img src="pictures/7-click-light.png" width="354" align="top" alt="A click calls setCount, React runs App again, compares the result with the previous one and changes only the number">
 </picture>
+</p>
 
 When the user clicks the button, `setCount` stores the new number and React runs `App` again. It compares what came out now with what came out before, and changes only the difference. Here that is one piece of text. No reload. No flicker. Just the minimum necessary update.
 
 This is also why an ordinary variable is not enough for the counter. It would start from zero every time `App` runs, and React wouldn't know that it changed. `useState` remembers the value and tells React to draw again.
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/link-6-dark.png">
   <img src="pictures/link-6-light.png" width="410" align="top" alt="6. A click changes the page setCount stores the new number and React runs App again. It compares the new result with the old one and changes only the difference. In our test, two clicks changed one piece of text and nothing else. &lt;button onClick={() =&gt; setCount(count + 1)}&gt; Count is {count} &lt;/button&gt;">
@@ -448,6 +499,7 @@ This is also why an ordinary variable is not enough for the counter. It would st
   <source media="(prefers-color-scheme: dark)" srcset="pictures/link-7-dark.png">
   <img src="pictures/link-7-light.png" width="410" align="top" alt="7. Saving a file while you work Vite tells the open page which file changed, and the page fetches it. The react() plugin keeps the current values: our counter stayed at 2. Without the plugin the page reloaded and the counter fell to 0. plugins: [react()]">
 </picture>
+</p>
 
 Saving a file is a similar story. Vite tells the open page which file changed, the page fetches just that one, and your counter keeps its number.
 
@@ -455,24 +507,29 @@ Saving a file is a similar story. Vite tells the open page which file changed, t
 
 ## What happens when you publish
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/8-publish-dark.png">
   <img src="pictures/8-publish-light.png" width="354" align="top" alt="npm run build checks the code with TypeScript, Vite joins it into the dist folder, and you upload dist to a web server">
 </picture>
+</p>
 
 `npm run dev` is only for you. When you want other people to see the page, you run `npm run build`. TypeScript checks the code first and stops if it finds a mistake. Then Vite joins everything together. In a new project it is 20 modules, and one 221 kB script comes out of them (69 kB when compressed), plus one 4 kB style file.
 
 After that you upload the `dist/` folder. The server needs neither Vite nor `node_modules/`, it only hands out finished files.
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/link-8-dark.png">
   <img src="pictures/link-8-light.png" width="410" align="top" alt="8. npm run build makes the website TypeScript checks the code first, then Vite joins it. In a new project, 20 modules become one 221 kB script (69 kB compressed) and one 4 kB style file. After that, neither Vite nor node_modules is needed on the server. &quot;build&quot;: &quot;tsc -b &amp;&amp; vite build&quot;">
 </picture>
+</p>
 
 ---
 
 ## Working with it
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/work-1-dark.png">
   <img src="pictures/work-1-light.png" width="410" align="top" alt="What starts what 1. npm reads package.json and finds the command dev. 2. Vite starts and reads vite.config.ts. 3. The browser asks for the page and gets index.html, then main.tsx. 4. Vite translates each file at the moment it is asked for. 5. App.tsx is drawn into root and the page is visible.">
@@ -481,13 +538,16 @@ After that you upload the `dist/` folder. The server needs neither Vite nor `nod
   <source media="(prefers-color-scheme: dark)" srcset="pictures/work-2-dark.png">
   <img src="pictures/work-2-light.png" width="410" align="top" alt="What you do Write components in src/ and import them into one another. Add a library with npm install &lt;name&gt; package.json and package-lock.json are updated for you. Put the icon and fixed files into public/ and refer to them as /name. Run npm run build to publish and upload the folder dist/.">
 </picture>
+</p>
 
 When you type `npm run dev`, five things happen one after another, and you only started the first one. Your own work is mostly writing components. Once in a while you add a library or an icon, and at the end you run the build.
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/work-3-dark.png">
   <img src="pictures/work-3-light.png" width="410" align="top" alt="What you leave alone node_modules/ made by npm install. Delete it freely. package-lock.json written by npm. Commit it, do not edit it. dist/ made again by every build. src/main.tsx set up at the start, then rarely touched.">
 </picture>
+</p>
 
 The rest you can leave alone. These files are either made for you or set up once at the start.
 
@@ -497,6 +557,7 @@ The rest you can leave alone. These files are either made for you or set up once
 
 You will meet these eight words in every tutorial, so it's good to know what they mean.
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/word-1-dark.png">
   <img src="pictures/word-1-light.png" width="347" align="top" alt="React A library for building what people see. You describe how the page should look for the current data, and React makes the page match. It leaves the rest of the project to you; a framework would decide more of it.">
@@ -505,9 +566,11 @@ You will meet these eight words in every tutorial, so it's good to know what the
   <source media="(prefers-color-scheme: dark)" srcset="pictures/word-2-dark.png">
   <img src="pictures/word-2-light.png" width="347" align="top" alt="Vite The tool between your files and the browser, pronounced &quot;veet&quot;, French for fast. It works on your computer; visitors never download it.">
 </picture>
+</p>
 
 React and Vite are the two tools this whole project stands on. One draws the page, the other prepares the files.
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/word-3-dark.png">
   <img src="pictures/word-3-light.png" width="347" align="top" alt="Component A function that returns a piece of the page. You build small ones and put them together. A capital letter means your component, a small letter an ordinary HTML tag. function Header() { return &lt;h1&gt;Hello&lt;/h1&gt; } &lt;Header /&gt;">
@@ -516,9 +579,11 @@ React and Vite are the two tools this whole project stands on. One draws the pag
   <source media="(prefers-color-scheme: dark)" srcset="pictures/word-4-dark.png">
   <img src="pictures/word-4-light.png" width="347" align="top" alt="JSX Tags written inside JavaScript. It looks like HTML, but Vite turns it into function calls before the browser gets it. Files with JSX and TypeScript end in .tsx.">
 </picture>
+</p>
 
 A component is a function, and what it returns is written in JSX. It looks like HTML, but it's JavaScript.
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/word-5-dark.png">
   <img src="pictures/word-5-light.png" width="347" align="top" alt="State (useState) A value the component remembers. You read count and change it only through setCount. Each change draws the component again. const [count, setCount] = useState(0)">
@@ -527,9 +592,11 @@ A component is a function, and what it returns is written in JSX. It looks like 
   <source media="(prefers-color-scheme: dark)" srcset="pictures/word-6-dark.png">
   <img src="pictures/word-6-light.png" width="347" align="top" alt="Props Values a component receives from the one that uses it. They go down only: a component cannot change the props it was given. &lt;Button color=&quot;blue&quot; /&gt; function Button({ color }) { … }">
 </picture>
+</p>
 
 State belongs to the component and it can change it. Props come from outside and the component can only read them.
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/word-7-dark.png">
   <img src="pictures/word-7-light.png" width="347" align="top" alt="Hot reload (HMR) After you save a file, the open page changes at once, without F5 and without losing what is typed or counted on it.">
@@ -538,6 +605,7 @@ State belongs to the component and it can change it. Props come from outside and
   <source media="(prefers-color-scheme: dark)" srcset="pictures/word-8-dark.png">
   <img src="pictures/word-8-light.png" width="347" align="top" alt="StrictMode A wrapper in main.tsx that helps to find mistakes. While you work, it draws every component twice. If something runs twice, this is why. It has no effect on the finished website.">
 </picture>
+</p>
 
 You only meet these two while you work. Visitors of the finished website never notice them.
 
@@ -545,6 +613,7 @@ You only meet these two while you work. Visitors of the finished website never n
 
 ## What people often assume, and how it is
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/assume-1-dark.png">
   <img src="pictures/assume-1-light.png" width="410" align="top" alt="Often assumed React creates the HTML page. How it is index.html exists first and is empty. index.html loads main.tsx, main.tsx draws App.tsx, and only then is the page full.">
@@ -553,9 +622,11 @@ You only meet these two while you work. Visitors of the finished website never n
   <source media="(prefers-color-scheme: dark)" srcset="pictures/assume-2-dark.png">
   <img src="pictures/assume-2-light.png" width="410" align="top" alt="Often assumed If a library misbehaves, I can fix it in node_modules. How it is The folder is not your code and the next install overwrites it. Delete it, run npm install, and change the version in package.json if needed.">
 </picture>
+</p>
 
 The page exists before React does, it's just empty. And a repair made inside `node_modules/` is gone after the next install, so don't waste time on it.
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/assume-3-dark.png">
   <img src="pictures/assume-3-light.png" width="410" align="top" alt="Often assumed JSX is HTML. How it is It is JavaScript. &lt;button onClick={fn}&gt;Click&lt;/button&gt; becomes a function call that creates a button, so names differ in places: className instead of class.">
@@ -564,9 +635,11 @@ The page exists before React does, it's just empty. And a repair made inside `no
   <source media="(prefers-color-scheme: dark)" srcset="pictures/assume-4-dark.png">
   <img src="pictures/assume-4-light.png" width="410" align="top" alt="Often assumed An ordinary variable can count clicks. How it is let count = 0 inside a component starts from zero at every drawing, and React does not notice its change. useState keeps the value and redraws the page.">
 </picture>
+</p>
 
 That's why you write `className` and not `class`, and why a counter needs `useState`.
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/assume-5-dark.png">
   <img src="pictures/assume-5-light.png" width="410" align="top" alt="Often assumed It does not matter where a picture is stored. How it is public/ keeps the name and needs no import: &lt;img src=&quot;/logo.svg&quot; /&gt;. src/assets/ is handled by Vite and is imported: import logo from &#x27;./assets/logo.svg&#x27;.">
@@ -575,6 +648,7 @@ That's why you write `className` and not `class`, and why a counter needs `useSt
   <source media="(prefers-color-scheme: dark)" srcset="pictures/assume-6-dark.png">
   <img src="pictures/assume-6-light.png" width="410" align="top" alt="Often assumed npm run dev puts the website on the internet. How it is It runs only on your computer: package.json, then Vite, then vite.config.ts, then your files at localhost:5173. For the internet, run npm run build and upload dist/.">
 </picture>
+</p>
 
 If a file needs a fixed address, put it into `public/`. If a component uses it, put it into `src/assets/` and import it. And `npm run dev` shows the page only to you, nobody else can open it.
 
@@ -584,6 +658,7 @@ If a file needs a fixed address, put it into `public/`. If a component uses it, 
 
 How often you will really open each file:
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/often-1-dark.png">
   <img src="pictures/often-1-light.png" width="347" align="top" alt="Every day src/App.tsx the page itself src/components/ one file for each component src/*.css how it looks">
@@ -600,6 +675,7 @@ How often you will really open each file:
   <source media="(prefers-color-scheme: dark)" srcset="pictures/often-4-dark.png">
   <img src="pictures/often-4-light.png" width="347" align="top" alt="Never by hand node_modules/ npm install makes it package-lock.json npm writes it, you commit it dist/ every build makes it again">
 </picture>
+</p>
 
 And the same in one table, together with what happens when the file is not there.
 
@@ -622,6 +698,7 @@ And the same in one table, together with what happens when the file is not there
 
 ## The 5 things worth remembering
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/remember-1-dark.png">
   <img src="pictures/remember-1-light.png" width="276" align="top" alt="1 React builds the page, Vite prepares the files. They are two separate things.">
@@ -642,6 +719,7 @@ And the same in one table, together with what happens when the file is not there
   <source media="(prefers-color-scheme: dark)" srcset="pictures/remember-5-dark.png">
   <img src="pictures/remember-5-light.png" width="276" align="top" alt="5 node_modules/ is not your code: do not edit it and do not commit it.">
 </picture>
+</p>
 
 **1. React is a library, Vite is a build tool.** React builds your UI. Vite translates and serves it. They're two separate things that work together.
 
@@ -659,10 +737,12 @@ And one line you don't want to lose: `vite.config.ts` needs `plugins: [react()]`
 
 ## The full chain in short
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/paragraph-dark.png">
   <img src="pictures/paragraph-light.png" width="860" align="top" alt="The whole thing in one paragraph You write code in src/. Vite, set up by vite.config.ts, translates it into JavaScript the browser understands and serves it at localhost:5173. The browser first receives index.html, an almost empty page with one element called root. That page loads main.tsx, which puts your app into root. From then on React manages everything inside it and changes only what is different, without reloading the page. node_modules/ holds the libraries, public/ the files that are passed on unchanged, and npm run build turns it all into a website in dist/.">
 </picture>
+</p>
 
 ```
 package.json → npm install → node_modules → npm run dev → Vite
