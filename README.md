@@ -1,180 +1,60 @@
 # ⚛️ React + Vite Architecture, Explained in Plain English
 
-You ran one command, a dozen files appeared out of nowhere, and now you're staring at them wondering what any of it actually does. This README walks through every single file and folder — what it is, why it exists, and how they all talk to each other. No assumed knowledge. No skipping the obvious stuff.
+You ran one command, a dozen files appeared out of nowhere, and now you're staring at them wondering what any of it actually does. This README walks through every single file and folder: what it is, why it exists, and how they all talk to each other. No assumed knowledge. No skipping the obvious stuff.
 
-[![React + Vite Architecture diagram](react-vite-architecture-diagram.png)](https://logicencoder.github.io/react-vite-architecture-for-dummies)
+It goes from the whole to the details. First the project in one small picture, then its four parts one by one, and then what happens when you install, start, click and publish.
 
-👆 **Click the image to open the full interactive architecture map**
+🌐 **[Open the interactive map](https://logicencoder.github.io/react-vite-architecture-for-dummies/)** to see all of it on one page.
 
 ---
 
-## First things first — what even are React and Vite?
+## First things first: what even are React and Vite?
 
 Before anything else, let's get this straight, because most tutorials just assume you know.
 
 ### React
 
-React is a **JavaScript library** made by Facebook/Meta. A library — not a framework. The difference matters: a framework tells you how to structure your whole app and makes decisions for you. A library is more like a tool you pick up and use for one specific job. React's job is **building user interfaces**.
+React is a **JavaScript library** that started at Facebook (now Meta). A library, not a framework. The difference matters: a framework tells you how to structure your whole app and makes decisions for you. A library is more like a tool you pick up and use for one specific job. React's job is **building user interfaces**.
 
-The way it works is simple in concept: instead of manually updating the webpage every time something changes, you describe what the page *should look like* based on your data, and React figures out what actually needs to update. Click a button, a number goes up — React finds that one number on the page and changes just that. Nothing else reloads. Nothing else flickers. That's the whole idea.
+The way it works is simple in concept: instead of manually updating the webpage every time something changes, you describe what the page *should look like* based on your data, and React figures out what actually needs to update. Click a button, a number goes up, and React finds that one number on the page and changes just that. Nothing else reloads. Nothing else flickers. That's the whole idea.
 
-It lets you build your UI out of small reusable pieces called **components**. A button is a component. A header is a component. A whole page can be a component. You build them separately and snap them together like Lego.
+It lets you build your UI out of small reusable pieces called **components**. A button is a component. A header is a component. A whole page can be a component. You build them separately and put them together.
 
 ### Vite
 
-Vite (pronounced *"veet"*, it's French for "fast") is a **build tool**. It's not part of your app — your users never download it. It's a developer tool that sits between you and the browser.
+Vite (pronounced *"veet"*, it's French for "fast") is a **build tool**. It's not part of your app, and your users never download it. It's a developer tool that sits between you and the browser.
 
-Here's the problem it solves: browsers don't understand TypeScript or JSX (the HTML-looking syntax React uses). They only understand plain JavaScript. So someone needs to take your `.tsx` files, compile them into regular `.js`, bundle everything together, and serve it to the browser. That's Vite's job. It also runs a local development server at `localhost:5173` and instantly updates the browser every time you save a file — no manual refresh needed.
+Here's the problem it solves: browsers don't understand TypeScript or JSX (the HTML-looking syntax React uses). They only understand plain JavaScript. So someone needs to take your `.tsx` files, turn them into regular JavaScript, bundle everything together, and serve it to the browser. That's Vite's job. It also runs a local development server at `localhost:5173` and updates the browser every time you save a file, no manual refresh needed.
 
-Think of it like a kitchen: React is the recipe, Vite is the oven. You write React components, Vite bakes them into something the browser can eat.
-
-> **So to summarise:** React builds the UI. Vite compiles and serves it. You need both.
+> **So to summarise:** React builds the UI. Vite translates and serves it. You need both.
 
 ---
 
-## The three things in your project
+## The whole project in one picture
 
-Once you understand that, the whole file structure makes sense. Everything in a React + Vite project is one of three things:
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="pictures/0-whole-project-dark.png">
+  <img src="pictures/0-whole-project-light.png" width="640" alt="You write files, the tools prepare them, and the result is a running page or a finished website">
+</picture>
 
-- **Config files** — they set the rules for how tools behave. You barely touch them.
-- **Folders** — where your code and libraries actually live on disk.
-- **The injection chain** — three specific files that wire everything together and make your app actually appear in the browser.
+Read it from top to bottom. You write files. Vite takes them, translates them and adds the libraries they use. What comes out depends on what you asked for: a page running on your own computer while you work, or a folder with the finished website when you want to publish it.
 
-Let's go through each one.
-
----
-
-## Config files
-
-### `package.json`
-
-This is your project's identity card and shopping list combined. It tells npm (the package manager) two things: which libraries your project needs, and what commands you can run.
-
-When you type `npm run dev`, npm opens this file, finds the `"dev"` script, sees it says `"vite"`, and runs Vite. That's the entire chain. Without this file, nothing works — npm doesn't know what your project is or what to do with it.
-
-```json
-"scripts": {
-  "dev":   "vite",         ← npm run dev  → starts localhost:5173
-  "build": "vite build"    ← npm run build → creates final files for deployment
-},
-"dependencies": {
-  "react":     "^18.2.0",  ← libraries your app needs in the browser
-  "react-dom": "^18.2.0"
-},
-"devDependencies": {
-  "vite":      "^5.0.0"    ← tools only needed during development, not shipped to users
-}
-```
-
-Every time you install a new library with `npm install something`, this file updates automatically.
+Next to these three parts there is a fourth one, a few files with rules that say how the tools should behave. The colours stay the same in every picture below: **orange** is what you write, **blue** are the tools, **green** is the result and **grey** are the rules.
 
 ---
 
-### `pnpm-lock.yaml` (or `package-lock.json`)
+## Part 1: what you write
 
-`package.json` says *"I need React version 18 or newer."* But that's vague — 18.2.0 and 18.3.1 are both valid. The lock file records the **exact** version that was actually installed, down to the patch number. Not just React, but also every library that React itself depends on internally.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="pictures/1-you-write-dark.png">
+  <img src="pictures/1-you-write-light.png" width="640" alt="The files you write: index.html, main.tsx, App.tsx and components, styles, and the public folder">
+</picture>
 
-Why does this matter? Because without it, your colleague running `npm install` on their machine might get slightly different versions than you, which can cause subtle bugs that are a nightmare to debug. The lock file guarantees everyone gets identical code.
+This is the part that is yours. Out of the five boxes you will spend almost all your time in the third one. The first two are set up once and then left alone.
 
-You never open this file. You never edit it. You just always commit it to Git alongside your code.
+### `index.html`
 
----
-
-### `tsconfig.json` / `tsconfig.app.json` / `tsconfig.node.json`
-
-These configure TypeScript — the language you're actually writing in. TypeScript is JavaScript with an extra layer on top that checks your code for mistakes before it runs. These files tell it how strict to be.
-
-There are three of them because two different environments are involved. Your React components run in the browser. Your Vite config file runs in Node.js on your computer. Browser and Node have different capabilities, so TypeScript needs different rules for each. The root `tsconfig.json` just points to the other two.
-
-The most important setting in there is `"strict": true` — with that on, TypeScript catches a whole class of bugs that would otherwise only show up at runtime in the browser.
-
-Leave these files alone until you know what you're doing. The defaults work fine.
-
----
-
-### `vite.config.ts`
-
-This is the control panel for Vite. The single most important line in the whole file is this:
-
-```ts
-plugins: [react()]
-```
-
-That one line is what makes Vite understand React. Without it, Vite has no idea what JSX is. You'd write `<div>Hello</div>` and Vite would throw a syntax error because it looks like broken JavaScript to a tool that doesn't know about React. The `react()` plugin teaches Vite to recognise and compile JSX correctly.
-
-You also configure things like which port the dev server runs on, and where the final built files go. But most of the time you don't need to touch this file at all — the defaults work for most projects.
-
----
-
-### `.gitignore`
-
-A plain text file with a list of files and folders that Git should completely ignore — meaning they never get uploaded to GitHub.
-
-The most critical entry is `node_modules/`. That folder can be 300MB of auto-generated code. There's zero reason to upload it because anyone who clones your repo can recreate it in seconds with `npm install`. It would be like emailing someone a copy of Microsoft Word just so they could read your `.docx` file.
-
-```
-node_modules/    ← 300MB of packages, regenerated by npm install
-dist/            ← built output, regenerated by npm run build
-.env             ← environment variables — can contain secret API keys
-```
-
-The `.env` entry is a security thing. If you ever put API keys or database passwords in a `.env` file, this stops them from accidentally ending up on GitHub where anyone can read them.
-
----
-
-## Folders
-
-### `node_modules/`
-
-This is where the actual code of every library you installed physically lives. When you write `import { useState } from 'react'` in your code, Vite resolves that import by going into `node_modules/react/` and finding the real files.
-
-It's created entirely by `npm install` and can easily be 300MB because modern packages have deep dependency chains — React depends on a scheduler, the scheduler depends on something else, and so on, often hundreds of packages deep.
-
-The rules are simple: never open it, never edit anything inside it, never commit it to Git. And if something seems broken, deleting the whole folder and running `npm install` again fixes it surprisingly often.
-
----
-
-### `public/`
-
-Files you put here go straight to the browser untouched — Vite doesn't compile or process them at all. They just get copied to the final build as-is.
-
-You reference these files with a leading slash directly in your code, no import statement needed:
-
-```jsx
-<img src="/logo.png" />
-<link rel="icon" href="/favicon.ico" />
-```
-
-Use this folder for things like your favicon, a logo that needs to be at a predictable URL, or a `robots.txt` file. Anything where you need the file to keep its exact original filename.
-
----
-
-### `src/`
-
-This is where you actually work. Everything here gets compiled by Vite before the browser sees it. TypeScript becomes JavaScript. JSX becomes regular function calls. Multiple files get bundled together.
-
-```
-src/
-├── main.tsx        ← the bridge (explained below)
-├── App.tsx         ← your root component, the start of your UI
-├── App.css         ← styles for App.tsx
-├── index.css       ← global styles applied to the whole page
-└── components/     ← you create this folder yourself
-    ├── Header.tsx
-    └── Button.tsx
-```
-
-Every component you build, every hook you write, every stylesheet you create — it all goes in here. This is your world.
-
----
-
-## The injection chain
-
-This is the part most tutorials gloss over, and it's the part that actually matters most. Here's the thing: when a browser opens your app, it doesn't just magically get a React application. It receives a plain HTML file. React has to *inject itself* into that HTML. Here's exactly how that happens.
-
-### Step 1 — `index.html`
-
-The browser's starting point. This file is almost completely empty — that's intentional. Its entire purpose is two lines: an empty div with the id `root`, and a script tag that loads `main.tsx`.
+The browser's starting point. This file is almost completely empty, and that's intentional. What matters in it are two lines: an empty div with the id `root`, and a script tag that loads `main.tsx`.
 
 ```html
 <body>
@@ -186,36 +66,52 @@ The browser's starting point. This file is almost completely empty — that's in
 </body>
 ```
 
-Right now, at this moment, the page is a blank white screen. The div exists but has nothing in it. React hasn't run yet. This is completely normal.
+It is also the place for the title on the browser tab, the language of the page, the icon and the description for search engines.
 
----
+### `src/`
 
-### Step 2 — `main.tsx`
+This is where you actually work. Everything here goes through Vite before the browser sees it. TypeScript becomes JavaScript. JSX becomes regular function calls. Multiple files get bundled together.
+
+```
+src/
+├── main.tsx        ← the bridge between index.html and React
+├── App.tsx         ← your root component, the start of your UI
+├── App.css         ← styles for App.tsx
+├── index.css       ← global styles applied to the whole page
+├── assets/         ← pictures you import in your components
+└── components/     ← you create this folder yourself
+    ├── Header.tsx
+    └── Button.tsx
+```
+
+Every component you build, every hook you write, every stylesheet you create goes in here. This is your world.
+
+### `src/main.tsx`
 
 This file has exactly one job: find that empty div and mount your React application inside it.
 
 ```tsx
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import App from './App.tsx'
 import './index.css'
+import App from './App.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
-  </StrictMode>
+  </StrictMode>,
 )
 ```
 
-`createRoot` finds the div by its id and hands control of it to React. From this moment, React owns everything inside that div. The `!` after `getElementById` is TypeScript syntax — it tells TypeScript "this element definitely exists, don't warn me about it being null."
+`createRoot` takes the div and hands control of it to React. From this moment, React owns everything inside that div. The name `root` has to be the same here and in `index.html`, otherwise nothing appears.
 
-`StrictMode` is a wrapper that only does anything in development — it runs some extra checks to help you find bugs early. It has zero effect on the production build.
+The `!` after `getElementById` is TypeScript syntax. It tells TypeScript "this element definitely exists, don't warn me about it being null."
 
----
+`StrictMode` is a wrapper that only does anything in development. It runs some extra checks to help you find bugs early, and one of them is drawing every component twice, so don't be surprised when something in your console shows up two times. It has no effect on the finished website.
 
-### Step 3 — `App.tsx`
+### `src/App.tsx` and `src/components/`
 
-This is what actually gets rendered into the div. It's your root component — the trunk of the tree. Every other component you build will either live directly inside App.tsx, or inside something that App.tsx uses.
+This is what actually gets drawn into the div. `App` is your root component, the trunk of the tree. Every other component you build will either live directly inside `App.tsx`, or inside something that `App.tsx` uses.
 
 ```tsx
 import { useState } from 'react'
@@ -223,7 +119,7 @@ import { useState } from 'react'
 function App() {
   const [count, setCount] = useState(0)
   // useState creates a piece of memory that React tracks.
-  // When it changes, React re-renders this component.
+  // When it changes, React runs this component again.
 
   return (
     <div>
@@ -238,9 +134,84 @@ function App() {
 export default App
 ```
 
-When the user clicks the button, `setCount` updates the count, React sees the change, re-renders just this component, and updates the button text. The rest of the page stays untouched. No reload. No flicker. Just the minimum necessary update.
+When the page grows, you create the `components/` folder and put each piece into its own file: `Header.tsx`, `Button.tsx` and so on. Then you import them where you need them.
 
-Open DevTools → Elements after your app loads and you'll see this:
+### `src/*.css`
+
+Colours, sizes and layout. `index.css` is meant for the whole page and `App.css` for `App`. That split is only for your own order. Once a CSS file is imported, its rules apply everywhere on the page.
+
+### `public/`
+
+Files you put here go straight to the browser untouched. Vite doesn't translate or process them at all, they just get copied to the final build as they are.
+
+You reference these files with a leading slash directly in your code, no import statement needed:
+
+```jsx
+<img src="/logo.png" />
+<link rel="icon" href="/favicon.svg" />
+```
+
+Use this folder for things like your favicon, a logo that needs to be at a predictable URL, or a `robots.txt` file. Anything where you need the file to keep its exact original filename. Pictures that belong to a component go to `src/assets/` and are imported instead.
+
+---
+
+## Part 2: what the tools prepare
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="pictures/2-tools-prepare-dark.png">
+  <img src="pictures/2-tools-prepare-light.png" width="640" alt="package.json lists the libraries, npm install downloads them into node_modules, and Vite uses them to translate your files">
+</picture>
+
+From top to bottom it is one chain. `package.json` says what is needed, `npm install` downloads it into `node_modules/`, and Vite takes it from there and joins it with your files.
+
+### `package.json`
+
+This is the list of everything your project needs. It tells npm (the package manager) two things: which libraries to install, and what commands you can run.
+
+When you type `npm run dev`, npm opens this file, finds the `"dev"` script, sees it says `"vite"`, and runs Vite. That's the entire chain. Without this file nothing works, because npm doesn't know what your project is or what to do with it.
+
+```jsonc
+"scripts": {
+  "dev":   "vite",                  // npm run dev   → starts localhost:5173
+  "build": "tsc -b && vite build"   // npm run build → checks the code, then creates the final files
+},
+"dependencies": {
+  "react":     "^19.3.1",           // libraries your app needs in the browser
+  "react-dom": "^19.3.1"
+},
+"devDependencies": {
+  "vite":      "^8.4.5"             // tools only needed during development, not shipped to users
+}
+```
+
+Every time you install a new library with `npm install something`, this file updates automatically.
+
+### `node_modules/`
+
+This is where the actual code of every library you installed physically lives. When you write `import { useState } from 'react'` in your code, Vite follows that import into `node_modules/react/` and finds the real files.
+
+It's created entirely by `npm install`. You ask for a few libraries, but each of them brings the ones it needs, so a brand new project already has 93 packages and about 108 MB here. A bigger project has several times more.
+
+The rules are simple: never edit anything inside it, never commit it to Git. And if something seems broken, deleting the whole folder and running `npm install` again fixes it surprisingly often.
+
+### Vite
+
+The only box here that is a program and not a file. It has two jobs. While you work, it translates each file at the moment the browser asks for it. When you publish, it joins everything into a few small files. You saw at the beginning why somebody has to do it: the browser can't run `.tsx` files on its own.
+
+---
+
+## Part 3: the result
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="pictures/3-result-dark.png">
+  <img src="pictures/3-result-light.png" width="640" alt="The result: the running page with everything React created inside root, and the dist folder with the finished website">
+</picture>
+
+There are two results and it is good not to mix them up. The first one lives only while Vite is running. The second one stays.
+
+### The running page
+
+Open DevTools (F12) → Elements after your app loads and you'll see this:
 
 ```html
 <div id="root">
@@ -251,46 +222,163 @@ Open DevTools → Elements after your app loads and you'll see this:
 </div>
 ```
 
-That div was empty before `main.tsx` ran. React filled it.
+That div was empty before `main.tsx` ran. React filled it. The dashed line in the picture is exactly this div: inside it React is in charge, outside it is ordinary HTML.
+
+While you work, the page is at `localhost:5173`. It runs only on your computer, nobody on the internet can see it. If it stays blank, there is usually an error in the code and the browser console (also F12) tells you which one.
+
+### `dist/`
+
+The finished website, made by `npm run build`: `index.html`, one script, one style file and your pictures. This is the folder you upload to a server. Never edit it and never commit it, because every build makes it again.
+
+---
+
+## Part 4: the rules around it
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="pictures/4-rules-dark.png">
+  <img src="pictures/4-rules-light.png" width="640" alt="Four files with rules: vite.config.ts, tsconfig.json, package-lock.json and .gitignore">
+</picture>
+
+None of these four files ends up on your page. They only tell the tools how to behave, and you barely touch them.
+
+### `vite.config.ts`
+
+This is the control panel for Vite. The single most important line in the whole file is this:
+
+```ts
+plugins: [react()]
+```
+
+That one line connects Vite with React. Thanks to it, when you save a component, the open page changes at once and keeps its values. In a test with the counter, it stayed at 2 after saving. Without the plugin the page reloaded and the counter fell back to 0.
+
+You also configure things like which port the dev server runs on, and where the final built files go. But most of the time you don't need to touch this file at all, the defaults work for most projects.
+
+### `tsconfig.json` / `tsconfig.app.json` / `tsconfig.node.json`
+
+These configure TypeScript, the language you're actually writing in. TypeScript is JavaScript with an extra layer on top that checks your code for mistakes before it runs. These files tell it how strict to be.
+
+There are three of them because two different environments are involved. Your React components run in the browser. Your Vite config file runs in Node.js on your computer. Browser and Node have different capabilities, so TypeScript needs different rules for each. The root `tsconfig.json` just points to the other two.
+
+The strict checks are on, and with them TypeScript catches a whole class of bugs that would otherwise only show up in the browser. The check runs in your editor and in `npm run build`. Vite alone doesn't do it.
+
+Leave these files alone until you know what you're doing. The defaults work fine.
+
+### `package-lock.json` (or `pnpm-lock.yaml`)
+
+`package.json` says *"I need React 19.3.1 or newer, but not 20."* That's vague, because many versions fit. The lock file records the **exact** version that was actually installed. Not just React, but also every library that your libraries depend on.
+
+Why does this matter? Because without it, somebody else running `npm install` on their machine might get slightly different versions than you, which can cause subtle bugs that are a nightmare to debug. With the lock file everyone gets the same versions.
+
+You never edit this file. You just always commit it to Git alongside your code.
+
+### `.gitignore`
+
+A plain text file with a list of files and folders that Git should completely ignore, meaning they never get uploaded to GitHub.
+
+The most critical entry is `node_modules/`. There's zero reason to upload it, because anyone who clones your repo can recreate it with `npm install`.
+
+```
+node_modules     ← downloaded packages, regenerated by npm install
+dist             ← built output, regenerated by npm run build
+*.local          ← your own local settings, for example .env.local
+```
+
+The last entry is a security thing. If you put API keys or passwords into `.env.local`, they won't accidentally end up on GitHub where anyone can read them. Watch out: a plain `.env` is **not** on the list in a new project. Either add it there yourself, or keep secrets only in `.env.local`. And never use a secret key in the code of the page itself, because everything in the page can be read by its visitors.
+
+---
+
+## What happens when you install
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="pictures/5-install-dark.png">
+  <img src="pictures/5-install-light.png" width="640" alt="npm install reads package.json, downloads the libraries into node_modules and writes their exact versions into package-lock.json">
+</picture>
+
+You do this once at the beginning, and then again whenever the list of libraries changes or you download the project to another computer. If the lock file is already there, npm follows it, so you get the same versions as last time.
+
+---
+
+## What happens when the page starts
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="pictures/6-start-dark.png">
+  <img src="pictures/6-start-light.png" width="640" alt="index.html loads main.tsx, main.tsx draws App.tsx, and React fills the empty root element">
+</picture>
+
+This is the part most tutorials gloss over, and it's the part that actually matters most. When a browser opens your app, it doesn't just magically get a React application. It receives a plain HTML file, and React has to put itself into that HTML.
+
+1. **You run `npm run dev`.** Vite starts, reads `vite.config.ts` and waits.
+2. **The browser gets `index.html`.** Right now the page is a blank white screen. The div exists but has nothing in it. This is completely normal.
+3. **The script tag loads `main.tsx`.** It finds the empty div and gives it to React.
+4. **`main.tsx` draws `App`.** React runs your component, creates the heading and the button, and puts them inside the div.
+
+A split second later the page is full. Three files, each one calls the next.
+
+---
+
+## What happens when somebody clicks
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="pictures/7-click-dark.png">
+  <img src="pictures/7-click-light.png" width="640" alt="A click calls setCount, React runs App again, compares the result with the previous one and changes only the number">
+</picture>
+
+When the user clicks the button, `setCount` stores the new number and React runs `App` again. It compares what came out now with what came out before, and changes only the difference. Here that is one piece of text. No reload. No flicker. Just the minimum necessary update.
+
+This is also why an ordinary variable is not enough for the counter. It would start from zero every time `App` runs, and React wouldn't know that it changed. `useState` remembers the value and tells React to draw again.
+
+---
+
+## What happens when you publish
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="pictures/8-publish-dark.png">
+  <img src="pictures/8-publish-light.png" width="640" alt="npm run build checks the code with TypeScript, Vite joins it into the dist folder, and you upload dist to a web server">
+</picture>
+
+`npm run dev` is only for you. When you want other people to see the page, you run `npm run build`. TypeScript checks the code first and stops if it finds a mistake. Then Vite joins everything together. In a new project it is 20 modules, and one 221 kB script comes out of them (69 kB when compressed), plus one 4 kB style file.
+
+After that you upload the `dist/` folder. The server needs neither Vite nor `node_modules/`, it only hands out finished files.
 
 ---
 
 ## Quick reference
 
-| File / Folder | One-line explanation | Touch it? |
-|--------------|---------------------|-----------|
-| `package.json` | Library list + CLI commands | ✅ Yes — when adding libraries |
-| `pnpm-lock.yaml` | Exact installed versions | ❌ Never — auto-managed |
-| `tsconfig.json` | TypeScript strictness rules | 🔸 Rarely |
-| `vite.config.ts` | Build engine settings | 🔸 Sometimes — when adding plugins |
-| `.gitignore` | What Git ignores | 🔸 Sometimes — when adding secrets |
-| `node_modules/` | Actual library source code | ❌ Never — auto-generated |
-| `public/` | Static files, no processing | ✅ Yes — favicons, images |
-| `src/` | Your app code | ✅ Always — this is your workspace |
-| `index.html` | Blank HTML shell with one div | 🔸 Rarely |
-| `main.tsx` | Wires React into the HTML | 🔸 Rarely — set once and forget |
-| `App.tsx` | Your root component | ✅ Yes — starting point for your UI |
+| File / Folder | One-line explanation | Touch it? | If it is missing |
+|---|---|---|---|
+| `index.html` | Almost empty HTML page with one div | 🔸 Rarely | There is nothing to open |
+| `src/` | Your app code | ✅ Always, this is your workspace | There is no app |
+| `src/main.tsx` | Wires React into the HTML | 🔸 Rarely, set once and forget | The page stays empty |
+| `src/App.tsx` | Your root component | ✅ Yes, starting point for your UI | The build stops |
+| `public/` | Static files, no processing | ✅ Yes, favicons and fixed files | The page works, only these files are missing |
+| `package.json` | Library list and commands | ✅ Yes, when adding libraries | npm has nothing to install or run |
+| `node_modules/` | Code of the libraries | ❌ Never, made by `npm install` | Nothing starts until you run `npm install` |
+| `dist/` | The finished website | ❌ Never, made by `npm run build` | Run the build and it is back |
+| `vite.config.ts` | Settings for Vite | 🔸 Sometimes, when adding plugins | It builds with defaults, but every save reloads the page |
+| `tsconfig.json` | Rules for the TypeScript check | 🔸 Rarely | The build stops at the check |
+| `package-lock.json` | Exact installed versions | ❌ Never, but commit it | The next install may bring other versions |
+| `.gitignore` | What Git ignores | 🔸 Sometimes, when adding secrets | Packages and secrets can end up on GitHub |
 
 ---
 
 ## The 5 things worth remembering
 
-**1. React is a library, Vite is a build tool.** React builds your UI. Vite compiles and serves it. They're two separate things that work together.
+**1. React is a library, Vite is a build tool.** React builds your UI. Vite translates and serves it. They're two separate things that work together.
 
-**2. `vite.config.ts` needs `plugins: [react()]`.** That one line is what makes Vite understand JSX. Remove it and everything breaks immediately.
+**2. `vite.config.ts` needs `plugins: [react()]`.** Without that line the page still builds, but every time you save a file it reloads and loses its values.
 
-**3. `index.html` starts empty.** A blank white page when first loading is completely normal — React hasn't mounted yet. It fills the page a split second later.
+**3. `index.html` starts empty.** A blank white page when first loading is completely normal, React hasn't started yet. It fills the page a split second later.
 
 **4. `main.tsx` is the bridge.** It's the file that connects the blank HTML page to your React app. One file, one job.
 
-**5. `node_modules/` is not your code.** Delete it any time you want. `npm install` gets it all back in seconds. Never commit it to Git, never edit anything inside it.
+**5. `node_modules/` is not your code.** Delete it any time you want. `npm install` gets it all back. Never commit it to Git, never edit anything inside it.
 
 ---
 
 ## The full chain in one line
 
 ```
-package.json → npm install → node_modules → vite.config.ts → src/ → index.html → main.tsx → App.tsx → 🌐 Browser
+package.json → npm install → node_modules → npm run dev → Vite → index.html → main.tsx → App.tsx → 🌐 Browser
 ```
 
 ---
@@ -299,12 +387,14 @@ package.json → npm install → node_modules → vite.config.ts → src/ → in
 
 | File | What it is |
 |------|-----------|
-| `index.html` | Interactive architecture map — open in browser |
 | `README.md` | This file |
-| `react-vite-architecture-diagram.png` | Preview screenshot |
+| `index.html` | Interactive map of the whole project, works offline too |
+| `pictures/` | The pictures used here, light and dark |
 
-🌐 **Live version:** [logicencoder.github.io/react-vite-architecture-for-dummies](https://logicencoder.github.io/react-vite-architecture-for-dummies)
+🌐 **Live version:** [logicencoder.github.io/react-vite-architecture-for-dummies](https://logicencoder.github.io/react-vite-architecture-for-dummies/)
+
+Checked on 27 December 2026 on a new project made with `npm create vite@latest`: React 19.3, Vite 8.4 and TypeScript 7.1. The sizes and package counts come from that project.
 
 ---
 
-*Made by [logicencoder](https://github.com/logicencoder) · React 18 + Vite 5 + TypeScript*
+*Made by [logicencoder](https://github.com/logicencoder) · React 19 + Vite 8 + TypeScript 7*
