@@ -172,15 +172,15 @@ When you type `npm run dev`, npm opens this file, finds the `"dev"` script, sees
 
 ```jsonc
 "scripts": {
-  "dev":   "vite",                  // npm run dev   → starts localhost:5173
-  "build": "tsc -b && vite build"   // npm run build → checks the code, then creates the final files
+  "dev":   "vite",                  // starts localhost:5173
+  "build": "tsc -b && vite build"   // checks the code, makes dist/
 },
-"dependencies": {
-  "react":     "^19.3.1",           // libraries your app needs in the browser
+"dependencies": {                   // the browser needs these
+  "react":     "^19.3.1",
   "react-dom": "^19.3.1"
 },
-"devDependencies": {
-  "vite":      "^8.4.5"             // tools only needed during development, not shipped to users
+"devDependencies": {                // only for your work, not for users
+  "vite":      "^8.4.5"
 }
 ```
 
@@ -375,10 +375,11 @@ After that you upload the `dist/` folder. The server needs neither Vite nor `nod
 
 ---
 
-## The full chain in one line
+## The full chain in short
 
 ```
-package.json → npm install → node_modules → npm run dev → Vite → index.html → main.tsx → App.tsx → 🌐 Browser
+package.json → npm install → node_modules → npm run dev → Vite
+→ index.html → main.tsx → App.tsx → 🌐 Browser
 ```
 
 ---
