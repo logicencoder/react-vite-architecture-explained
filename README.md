@@ -12,10 +12,10 @@ All of it is also on one interactive page: download [index.html](index.html) and
 
 ## The whole project in one picture
 
-<a href="pictures/0-whole-project-light.png"><picture>
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/0-whole-project-dark.png">
   <img src="pictures/0-whole-project-light.png" width="100%" alt="You write files, the tools prepare them, and the result is a running page or a finished website">
-</picture></a>
+</picture>
 
 Read the upper half from left to right. You write files. Vite takes them, translates them and adds the libraries they use. What comes out depends on what you asked for: a page running on your own computer while you work, or a folder with the finished website when you want to publish it.
 
