@@ -1,5 +1,7 @@
 # ⚛️ React + Vite Architecture, Explained in Plain English
 
+This is an explanation of the React + Vite architecture: how such a project is built, what each part does and how the parts work together.
+
 You ran one command, a dozen files appeared out of nowhere, and now you're staring at them wondering what any of it actually does. This README walks through every single file and folder: what it is, why it exists, and how they all talk to each other. No assumed knowledge. No skipping the obvious stuff.
 
 It goes from the whole to the details. First the project in one small picture, then its four parts one by one, and then what happens when you install, start, click and publish.
