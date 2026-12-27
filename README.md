@@ -1,4 +1,4 @@
-# ⚛️ React + Vite Architecture — For Dummies
+# ⚛️ React + Vite Architecture, Explained in Plain English
 
 You ran one command, a dozen files appeared out of nowhere, and now you're staring at them wondering what any of it actually does. This README walks through every single file and folder — what it is, why it exists, and how they all talk to each other. No assumed knowledge. No skipping the obvious stuff.
 
