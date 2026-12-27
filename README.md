@@ -4,9 +4,22 @@ This is an explanation of the React + Vite architecture: how such a project is b
 
 You ran one command, a dozen files appeared out of nowhere, and now you're staring at them wondering what any of it actually does. This README walks through every single file and folder: what it is, why it exists, and how they all talk to each other. No assumed knowledge. No skipping the obvious stuff.
 
-It goes from the whole to the details. First the project in one small picture, then its four parts one by one, and then what happens when you install, start, click and publish.
+It goes from the whole to the details. First the whole project in one picture, then its four parts one by one, and then what happens when you install, start, click and publish. The pictures further down are cut out of the big one, so you always know where you are.
 
 All of it is also on one interactive page: download [index.html](index.html) and open it in a browser. It works offline.
+
+---
+
+## The whole project in one picture
+
+<a href="pictures/0-whole-project-light.png"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="pictures/0-whole-project-dark.png">
+  <img src="pictures/0-whole-project-light.png" width="100%" alt="You write files, the tools prepare them, and the result is a running page or a finished website">
+</picture></a>
+
+Read the upper half from left to right. You write files. Vite takes them, translates them and adds the libraries they use. What comes out depends on what you asked for: a page running on your own computer while you work, or a folder with the finished website when you want to publish it.
+
+Next to these three parts there is a fourth one, a few files with rules that say how the tools should behave. The lower half shows the same parts at work, step by step. The colours stay the same everywhere: **orange** is what you write, **blue** are the tools, **green** is the result and **grey** are the rules.
 
 ---
 
@@ -32,24 +45,11 @@ Here's the problem it solves: browsers don't understand TypeScript or JSX (the H
 
 ---
 
-## The whole project in one picture
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="pictures/0-whole-project-dark.png">
-  <img src="pictures/0-whole-project-light.png" width="640" alt="You write files, the tools prepare them, and the result is a running page or a finished website">
-</picture>
-
-Read it from top to bottom. You write files. Vite takes them, translates them and adds the libraries they use. What comes out depends on what you asked for: a page running on your own computer while you work, or a folder with the finished website when you want to publish it.
-
-Next to these three parts there is a fourth one, a few files with rules that say how the tools should behave. The colours stay the same in every picture below: **orange** is what you write, **blue** are the tools, **green** is the result and **grey** are the rules.
-
----
-
 ## Part 1: what you write
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/1-you-write-dark.png">
-  <img src="pictures/1-you-write-light.png" width="640" alt="The files you write: index.html, main.tsx, App.tsx and components, styles, and the public folder">
+  <img src="pictures/1-you-write-light.png" width="398" alt="The files you write: index.html, main.tsx, App.tsx and components, styles, and the public folder">
 </picture>
 
 This is the part that is yours. Out of the five boxes you will spend almost all your time in the third one. The first two are set up once and then left alone.
@@ -161,7 +161,7 @@ Use this folder for things like your favicon, a logo that needs to be at a predi
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/2-tools-prepare-dark.png">
-  <img src="pictures/2-tools-prepare-light.png" width="640" alt="package.json lists the libraries, npm install downloads them into node_modules, and Vite uses them to translate your files">
+  <img src="pictures/2-tools-prepare-light.png" width="398" alt="package.json lists the libraries, npm install downloads them into node_modules, and Vite uses them to translate your files">
 </picture>
 
 From top to bottom it is one chain. `package.json` says what is needed, `npm install` downloads it into `node_modules/`, and Vite takes it from there and joins it with your files.
@@ -206,7 +206,7 @@ The only box here that is a program and not a file. It has two jobs. While you w
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/3-result-dark.png">
-  <img src="pictures/3-result-light.png" width="640" alt="The result: the running page with everything React created inside root, and the dist folder with the finished website">
+  <img src="pictures/3-result-light.png" width="398" alt="The result: the running page with everything React created inside root, and the dist folder with the finished website">
 </picture>
 
 There are two results and it is good not to mix them up. The first one lives only while Vite is running. The second one stays.
@@ -238,12 +238,17 @@ The finished website, made by `npm run build`: `index.html`, one script, one sty
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/4-rules-dark.png">
-  <img src="pictures/4-rules-light.png" width="640" alt="Four files with rules: vite.config.ts, tsconfig.json, package-lock.json and .gitignore">
+  <img src="pictures/4-rules-light.png" width="860" alt="Four files with rules: vite.config.ts, tsconfig.json, package-lock.json and .gitignore">
 </picture>
 
 None of these four files ends up on your page. They only tell the tools how to behave, and you barely touch them.
 
 ### `vite.config.ts`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="pictures/4a-vite-config-dark.png">
+  <img src="pictures/4a-vite-config-light.png" width="343" alt="vite.config.ts: settings for Vite">
+</picture>
 
 This is the control panel for Vite. The single most important line in the whole file is this:
 
@@ -257,6 +262,11 @@ You also configure things like which port the dev server runs on, and where the 
 
 ### `tsconfig.json` / `tsconfig.app.json` / `tsconfig.node.json`
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="pictures/4b-tsconfig-dark.png">
+  <img src="pictures/4b-tsconfig-light.png" width="343" alt="tsconfig.json: rules for the TypeScript check">
+</picture>
+
 These configure TypeScript, the language you're actually writing in. TypeScript is JavaScript with an extra layer on top that checks your code for mistakes before it runs. These files tell it how strict to be.
 
 There are three of them because two different environments are involved. Your React components run in the browser. Your Vite config file runs in Node.js on your computer. Browser and Node have different capabilities, so TypeScript needs different rules for each. The root `tsconfig.json` just points to the other two.
@@ -267,6 +277,11 @@ Leave these files alone until you know what you're doing. The defaults work fine
 
 ### `package-lock.json` (or `pnpm-lock.yaml`)
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="pictures/4c-package-lock-dark.png">
+  <img src="pictures/4c-package-lock-light.png" width="343" alt="package-lock.json: exact versions of the packages">
+</picture>
+
 `package.json` says *"I need React 19.3.1 or newer, but not 20."* That's vague, because many versions fit. The lock file records the **exact** version that was actually installed. Not just React, but also every library that your libraries depend on.
 
 Why does this matter? Because without it, somebody else running `npm install` on their machine might get slightly different versions than you, which can cause subtle bugs that are a nightmare to debug. With the lock file everyone gets the same versions.
@@ -274,6 +289,11 @@ Why does this matter? Because without it, somebody else running `npm install` on
 You never edit this file. You just always commit it to Git alongside your code.
 
 ### `.gitignore`
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="pictures/4d-gitignore-dark.png">
+  <img src="pictures/4d-gitignore-light.png" width="343" alt=".gitignore: what Git leaves out">
+</picture>
 
 A plain text file with a list of files and folders that Git should completely ignore, meaning they never get uploaded to GitHub.
 
@@ -293,7 +313,7 @@ The last entry is a security thing. If you put API keys or passwords into `.env.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/5-install-dark.png">
-  <img src="pictures/5-install-light.png" width="640" alt="npm install reads package.json, downloads the libraries into node_modules and writes their exact versions into package-lock.json">
+  <img src="pictures/5-install-light.png" width="354" alt="npm install reads package.json, downloads the libraries into node_modules and writes their exact versions into package-lock.json">
 </picture>
 
 You do this once at the beginning, and then again whenever the list of libraries changes or you download the project to another computer. If the lock file is already there, npm follows it, so you get the same versions as last time.
@@ -304,7 +324,7 @@ You do this once at the beginning, and then again whenever the list of libraries
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/6-start-dark.png">
-  <img src="pictures/6-start-light.png" width="640" alt="index.html loads main.tsx, main.tsx draws App.tsx, and React fills the empty root element">
+  <img src="pictures/6-start-light.png" width="354" alt="index.html loads main.tsx, main.tsx draws App.tsx, and React fills the empty root element">
 </picture>
 
 This is the part most tutorials gloss over, and it's the part that actually matters most. When a browser opens your app, it doesn't just magically get a React application. It receives a plain HTML file, and React has to put itself into that HTML.
@@ -322,7 +342,7 @@ A split second later the page is full. Three files, each one calls the next.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/7-click-dark.png">
-  <img src="pictures/7-click-light.png" width="640" alt="A click calls setCount, React runs App again, compares the result with the previous one and changes only the number">
+  <img src="pictures/7-click-light.png" width="354" alt="A click calls setCount, React runs App again, compares the result with the previous one and changes only the number">
 </picture>
 
 When the user clicks the button, `setCount` stores the new number and React runs `App` again. It compares what came out now with what came out before, and changes only the difference. Here that is one piece of text. No reload. No flicker. Just the minimum necessary update.
@@ -335,7 +355,7 @@ This is also why an ordinary variable is not enough for the counter. It would st
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="pictures/8-publish-dark.png">
-  <img src="pictures/8-publish-light.png" width="640" alt="npm run build checks the code with TypeScript, Vite joins it into the dist folder, and you upload dist to a web server">
+  <img src="pictures/8-publish-light.png" width="354" alt="npm run build checks the code with TypeScript, Vite joins it into the dist folder, and you upload dist to a web server">
 </picture>
 
 `npm run dev` is only for you. When you want other people to see the page, you run `npm run build`. TypeScript checks the code first and stops if it finds a mistake. Then Vite joins everything together. In a new project it is 20 modules, and one 221 kB script comes out of them (69 kB when compressed), plus one 4 kB style file.
@@ -392,7 +412,7 @@ package.json → npm install → node_modules → npm run dev → Vite
 |------|-----------|
 | `README.md` | This file |
 | `index.html` | Interactive map of the whole project, download it and open it in a browser |
-| `pictures/` | The pictures used here, light and dark |
+| `pictures/` | The big picture and the parts cut out of it, light and dark |
 
 Checked on 27 December 2026 on a new project made with `npm create vite@latest`: React 19.3, Vite 8.4 and TypeScript 7.1. The sizes and package counts come from that project.
 
